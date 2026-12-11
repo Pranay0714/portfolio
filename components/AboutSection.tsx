@@ -1,0 +1,27 @@
+'use client';
+import EffectChip from './EffectChip';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { GraduationCap, MapPin, Code2, Layers, Sparkles } from 'lucide-react';
+
+const workflow = [
+  {label:'Interface', title:'Start with the person using it.', text:'I shape responsive screens and reusable React components around the task someone needs to complete.', tags:['React', 'Responsive layouts', 'Components']},
+  {label:'Logic', title:'Connect each interaction.', text:'I connect the interface to Express APIs, with authentication and validation to handle requests clearly.', tags:['Express', 'Authentication', 'APIs']},
+  {label:'Data', title:'Give every feature a foundation.', text:'I use MongoDB to organize application data and user-scoped queries to keep private notes tied to their owner.', tags:['MongoDB', 'Private notes', 'User-scoped queries']},
+];
+export default function AboutSection() {
+  const [step, setStep] = useState(0);
+  return <section id="about" className="about-section" aria-labelledby="about-title">
+    <div className="learning-heading"><div><span className="learning-eyebrow">THE PERSON BEHIND THE PROJECTS</span><h2 id="about-title">About <em>me.</em></h2></div><p>Curious about how things work. Motivated to build them better.</p></div>
+    <div className="about-layout">
+      <motion.div className="about-story" initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.55}}><div className="about-location"><MapPin size={17} aria-hidden="true"/>Indore, India</div><h3>I like seeing the<br/><em>whole picture.</em></h3><p className="about-lead">I’m Pranay Parmar, a MERN developer and MCA student who enjoys turning an idea into a working web application.</p><p>For me, building a feature means understanding the whole journey: what someone sees on screen, how the API handles their request, and how their data is stored.</p><p>I put that into practice with ThinkNotes, a private notebook with AI-assisted editing, and Influbid, where companies and creators work through campaigns and proposals.</p><div className="about-opportunity"><span>WHAT’S NEXT</span><p>I’m looking for a software development internship where I can contribute to real projects, learn from a team, and keep improving my craft.</p><a href="#contact">Let’s connect</a><a href="/resume.pdf" download>Download resume</a></div></motion.div>
+      <div className="about-side"><div className="about-workflow"><div className="workflow-top"><Code2 size={22} aria-hidden="true"/><span>HOW I BUILD</span></div><div className="workflow-tabs" role="tablist" aria-label="Explore my development workflow">{workflow.map((item,index)=><button key={item.label} type="button" role="tab" id={`workflow-tab-${index}`} aria-selected={step===index} aria-controls="workflow-panel" tabIndex={step===index ? 0 : -1} onClick={()=>setStep(index)} onKeyDown={event=>{if (['ArrowRight','ArrowLeft','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?2:(step+(event.key==='ArrowRight'?1:2))%3;setStep(next);document.getElementById(`workflow-tab-${next}`)?.focus();}}}>{item.label}</button>)}</div><div id="workflow-panel" role="tabpanel" aria-labelledby={`workflow-tab-${step}`} tabIndex={0}><motion.div key={step} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:.2}}><h3>{workflow[step].title}</h3><p>{workflow[step].text}</p><ul>{workflow[step].tags.map(tag=><li key={tag}><EffectChip label={tag} variant="about"/></li>)}</ul></motion.div></div></div><div className="about-education" id="experience"><div className="about-education-heading"><span className="about-cap"><GraduationCap size={25} aria-hidden="true"/></span><div><span className="learning-eyebrow">MY FOUNDATION</span><h3>Education</h3></div></div><ol className="education-timeline"><li><div className="education-meta"><span>2025 – Present</span><span className="education-current">Pursuing</span></div><h4>Master of Computer Applications</h4><p>Shri GS Institute of Science and Technology</p><span className="education-city">Indore</span></li><li><div className="education-meta"><span>2022 – 2025</span></div><h4>Bachelor of Computer Applications</h4><p>Rajiv Gandhi PG Govt. College</p><span className="education-city">Mandsaur</span></li></ol><div className="education-note"><BookNote/></div></div></div>
+    </div>
+    <div className="about-principles">{[
+      {icon:Code2,title:'Build across the stack',text:'Connect responsive interfaces with APIs, authentication, and databases.'},
+      {icon:Layers,title:'Follow the workflow',text:'Think through how a feature works for the people using it, from start to finish.'},
+      {icon:Sparkles,title:'Learn by making',text:'Put new ideas into practice through projects, courses, and coding challenges.'},
+    ].map(item=><motion.div className="about-principle" key={item.title} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} whileHover={{y:-4}} transition={{duration:.2}}><span><item.icon size={22} aria-hidden="true"/></span><h3>{item.title}</h3><p>{item.text}</p></motion.div>)}</div>
+  </section>;
+}
+function BookNote(){return <><span>Learning beyond the classroom</span><p>Full-stack coursework, project work, and regular problem solving help me connect theory with practice.</p></>;}
